@@ -45,7 +45,7 @@ You can train locally on your own hardware (no platform credits spent) or on hos
 
 ## Tips
 
-- **Ensembling across diverse targets** can add AIMC — optional, and you drive it: the trainer fits one target per job, so train a separate model per target (each metered — preview with `dry_run=True`) and blend the predictions yourself. Pick genuinely different targets; some overlap or cancel (`manaslu`/`nanga_parbat` are inverse, `lhotse_20`/`lhotse_60` ~0.96). You still submit a single `target_everest_20` prediction. Full walkthrough: Part B of [`himalayas/feature_neutralization_&_ensembling_everesteer.ipynb`](himalayas/feature_neutralization_&_ensembling_everesteer.ipynb).
+- **Ensembling across diverse targets** can add AIMC — optional, and you drive it: the trainer fits one target per job, so train a separate model per target (each metered — preview with `dry_run=True`) and blend the predictions yourself. Pick genuinely different targets; some are near-duplicates (`everest_60`/`k2_60` ~0.96, and `k2_20` tracks the scored `everest_20` ~0.93) that add little together, and none are strong inverses (the most negative pair is only ~-0.18). You still submit a single `target_everest_20` prediction. Full walkthrough: Part B of [`himalayas/feature_neutralization_&_ensembling_everesteer.ipynb`](himalayas/feature_neutralization_&_ensembling_everesteer.ipynb).
 - Feature-neutralize to lift AIMC (reduce exposure to dominant feature groups).
 - Lower-turnover models tend to score better over time.
 
