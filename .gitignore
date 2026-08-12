@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.eiq-agent/
+.ipynb_checkpoints/
+
+# Datasets + trained models — don't commit these
+*.parquet
+*.pkl
+himalayas/baseline_predictions.csv
+
+# Secrets / local env — never commit your API key or CF service token
+.env
+*.env
+
+# macOS
+.DS_Store
+
+# ---------------------------------------------------------------------
+# Local working scratch (EVE-1698)
+# ---------------------------------------------------------------------
+# This repo is ~24 tracked files, but a working clone accumulates hundreds
+# of MB beside them. On 2026-08-12 a `git add -A` staged 71 files and was
+# refused by the pre-commit hook for "AWS Access Key ID (32 occurrences)":
+# a scratch file of S3 presigned URLs (X-Amz-Credential/Signature). Those
+# had already expired, but the same file committed while live would have
+# published 32 working URLs from a repo that is going PUBLIC.
+# The hook should be the second line of defence, not the only one.
+
+# Hosted-job payloads and dataset scratch — presigned URLs live here
+data/
+
+# Research outputs: experiment write-ups, candidate models, prediction CSVs
+# (13-14 MB each, over the hook's 10 MB ceiling)
+experiments/
+models/
+himalayas/serverless_artifacts/
+
+# Predictions / submissions produced by the starters
+*_predictions.parquet
+*-submission.csv
+hosted_predictions.parquet
+hosted_model.pkl
+
+# Session transcripts and agent tooling state
+.gstack/
+conversation-log.md
+*-transcript.md
+*-give-me-a-tour-of-the-everesteer-*.txt
+
+# A clone of this repo checked out inside itself
+/example-scripts/
+
+# himalayas/ ships exactly the starters + notebooks below; everything else in
+# there is local scratch (diagnose*.py, *.err/.out, fresh_*.json, payload_*,
+# serverless artifacts). An allowlist is used deliberately rather than a
+# pattern list: this repo goes PUBLIC, and a new scratch filename must fail
+# closed rather than be silently committable.
+himalayas/*
+!himalayas/*.ipynb
+!himalayas/futures_starter.py
+!himalayas/futures_starter_hosted.py
+!himalayas/example_predictions.csv
